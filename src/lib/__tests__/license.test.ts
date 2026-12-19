@@ -47,7 +47,9 @@ describe('Ed25519 offline license verification', () => {
     const { publicKeyX, signToken } = makeTestKeys();
     const token = signToken({ e: 'buyer@example.com', p: 'pro', iat: 1766000000 });
     const parts = token.split('.');
-    const tamperedSig = parts[2].slice(0, -1) + (parts[2].endsWith('A') ? 'B' : 'A');
+    // Flip a middle character (last char of 86-char base64url has 4 unused padding bits)
+    const flippedChar = parts[2][10] === 'A' ? 'B' : 'A';
+    const tamperedSig = parts[2].slice(0, 10) + flippedChar + parts[2].slice(11);
     const tamperedToken = `${parts[0]}.${parts[1]}.${tamperedSig}`;
     const cfg: PaymentConfig = {
       productName: 'StatPilot Pro',
