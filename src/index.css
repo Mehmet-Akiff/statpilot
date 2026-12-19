@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
+
+.apa-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.apa-table thead th {
+  border-top: 2px solid #0f172a;
+  border-bottom: 1px solid #334155;
+  padding: 0.55rem 0.65rem;
+  font-weight: 600;
+  color: #0f172a;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.apa-table tbody td {
+  padding: 0.5rem 0.65rem;
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.apa-table tbody tr:last-child td {
+  border-bottom: 2px solid #0f172a;
+}
